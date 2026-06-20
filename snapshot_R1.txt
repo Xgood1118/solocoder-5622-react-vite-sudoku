@@ -1,0 +1,21 @@
+uid=75_0 RootWebArea "数独游戏" url="http://localhost:8183/"
+  uid=75_1 heading "数独游戏" level="1"
+  uid=75_2 button "🆕 新游戏" description="新游戏"
+  uid=75_3 button "↩ 撤销" description="撤销 (Ctrl+Z)" disableable disabled
+  uid=75_4 button "↪ 重做" description="重做 (Ctrl+Y)" disableable disabled
+  uid=75_5 button "💡 提示" description="提示 (剩余 3 次)" disableable disabled
+  uid=75_6 button "🔄 重置" description="重置" disableable disabled
+  uid=75_7 button "📤 导入导出" description="导入/导出"
+  uid=75_8 button "📊 统计" description="统计"
+  uid=75_9 button "⚙ 设置" description="设置"
+  uid=75_10 StaticText "开始新游戏"
+  uid=75_11 button "开始游戏"
+  uid=75_12 heading "选择难度" level="3"
+  uid=75_13 button "简单"
+  uid=75_14 button "中等"
+  uid=75_15 button "困难"
+  uid=75_16 button "专家"
+  uid=75_17 StaticText "对称模式"
+  uid=75_18 button
+  uid=75_19 button "开始游戏"
+  uid=75_20 StaticText "键盘操作：方向键移动 | 数字键填写 | N 切换笔记 | Ctrl+Z 撤销 | Esc 取消"
