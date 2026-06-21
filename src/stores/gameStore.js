@@ -32,6 +32,38 @@ const initialState = {
   challengeLevel: null
 };
 
+function serializeNotes(notes) {
+  if (!notes) return null;
+  return notes.map(row =>
+    row.map(cell => Array.from(cell))
+  );
+}
+
+function deserializeNotes(data) {
+  if (!data) return null;
+  return data.map(row =>
+    row.map(cell => new Set(cell))
+  );
+}
+
+function serializeHistory(history) {
+  if (!history) return [];
+  return history.map(entry => ({
+    board: entry.board,
+    notes: serializeNotes(entry.notes),
+    mistakes: entry.mistakes
+  }));
+}
+
+function deserializeHistory(data) {
+  if (!data) return [];
+  return data.map(entry => ({
+    board: entry.board,
+    notes: deserializeNotes(entry.notes),
+    mistakes: entry.mistakes
+  }));
+}
+
 export const useGameStore = create(
   persist(
     (set, get) => ({
@@ -457,7 +489,7 @@ export const useGameStore = create(
         board: state.board,
         initialBoard: state.initialBoard,
         solution: state.solution,
-        notes: state.notes,
+        notes: serializeNotes(state.notes),
         selectedCell: state.selectedCell,
         isNoteMode: state.isNoteMode,
         mistakes: state.mistakes,
@@ -468,10 +500,20 @@ export const useGameStore = create(
         isCompleted: state.isCompleted,
         difficulty: state.difficulty,
         gameMode: state.gameMode,
-        history: state.history,
+        history: serializeHistory(state.history),
         historyIndex: state.historyIndex,
         challengeLevel: state.challengeLevel
-      })
+      }),
+      merge: (persistedState, currentState) => {
+        const merged = { ...currentState, ...persistedState };
+        if (persistedState && persistedState.notes) {
+          merged.notes = deserializeNotes(persistedState.notes);
+        }
+        if (persistedState && persistedState.history) {
+          merged.history = deserializeHistory(persistedState.history);
+        }
+        return merged;
+      }
     }
   )
 );
